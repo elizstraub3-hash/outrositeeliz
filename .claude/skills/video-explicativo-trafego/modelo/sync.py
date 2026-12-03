@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys
 FF = '/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2'
 D = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]; musica = None; so_tempos = '--so-tempos' in args
-args = [a for a in args if a != '--so-tempos']
+args = [a for a in args if a not in ('--so-tempos', '--so-juntar')]
 if '--musica' in args: i = args.index('--musica'); musica = os.path.abspath(args[i + 1]); del args[i:i + 2]
 audio = os.path.abspath(args[0])
 lines = [l.strip() for l in open(os.path.join(D, 'roteiro-narracao.txt')) if l.strip()]
@@ -45,11 +45,11 @@ for (a, b, _), l in zip(times, lines): print(f'{a:6.2f}-{b:6.2f}  {l[:70]}')
 print('duração:', total)
 if so_tempos: sys.exit(0)
 mudo = os.path.join(D, 'video-mudo.mp4'); final = os.path.join(D, 'print-house-explica-ep1.mp4')
-subprocess.run(['node', os.path.join(D, 'render.js'), 'video', mudo], check=True, cwd=D, env={**os.environ, 'DUR': str(total)})
+if '--so-juntar' not in sys.argv: subprocess.run(['node', os.path.join(D, 'render.js'), 'video', mudo], check=True, cwd=D, env={**os.environ, 'DUR': str(total)})
 if musica:
-    fc = '[1:a]volume=1.0[v];[2:a]volume=0.12,aloop=loop=-1:size=2e9[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]'
+    fc = '[1:a]apad[v];[2:a]volume=0.12,aloop=loop=-1:size=2e9[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]'
     cmd = [FF, '-y', '-loglevel', 'error', '-i', mudo, '-i', wav, '-i', musica, '-filter_complex', fc, '-map', '0:v', '-map', '[a]']
 else:
-    cmd = [FF, '-y', '-loglevel', 'error', '-i', mudo, '-i', wav, '-map', '0:v', '-map', '1:a']
+    cmd = [FF, '-y', '-loglevel', 'error', '-i', mudo, '-i', wav, '-filter_complex', '[1:a]apad[a]', '-map', '0:v', '-map', '[a]']
 subprocess.run(cmd + ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final], check=True)
 print('pronto:', final)
