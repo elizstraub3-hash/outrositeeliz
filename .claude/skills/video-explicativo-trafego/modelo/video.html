@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#1b1236;--mag:#ED007E;--cy:#00AEDA;--ye:#FFD43B;--gr:#1fa35a;--rd:#e5323b}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;background:#5b2cc2;position:relative}
+.abs{position:absolute}
+/* fundo 1: salão */
+#salon{position:absolute;inset:0;background:linear-gradient(#f7d9de,#f1c6cf 70%);overflow:hidden}
+#salon .stripes{position:absolute;inset:0 0 740px 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 46px,transparent 46px 92px)}
+#salon .floor{position:absolute;left:0;right:0;top:1180px;bottom:0;background:repeating-linear-gradient(90deg,#c48a57 0 178px,#b97f4d 178px 182px),#c48a57}
+#salon .base{position:absolute;left:0;right:0;top:1160px;height:24px;background:#fff6f2;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.mirror{position:absolute;left:640px;top:330px;width:330px;height:470px;border-radius:165px 165px 26px 26px;background:linear-gradient(160deg,#eaf6fb,#bfe3ef);border:18px solid #d9b36a;box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.bulb{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff7d1;box-shadow:0 0 18px #ffe58a}
+.chair{position:absolute;left:690px;top:880px;width:240px;height:300px}
+.shelf{position:absolute;left:70px;top:420px;width:320px;height:16px;border-radius:8px;background:#d9b36a}
+.bottle{position:absolute;bottom:0;border-radius:10px 10px 6px 6px}
+.plant{position:absolute;left:960px;top:1040px}
+/* fundo 2: raios */
+#burst{position:absolute;inset:0;overflow:hidden;opacity:0}
+#rays{position:absolute;left:-760px;top:-560px;width:2600px;height:2600px;background:repeating-conic-gradient(from 0deg,#6b3ad6 0deg 7.5deg,#5a2bc2 7.5deg 15deg);border-radius:50%}
+#burst .vig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(255,255,255,.12),transparent 60%,rgba(20,6,60,.35))}
+.spark{position:absolute;color:#fff;font-size:26px;opacity:.7}
+/* cabeçalho da série */
+#hd{position:absolute;left:0;right:0;top:92px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:40}
+#hd .lg{background:#F7F4EF;border-radius:18px;padding:8px 18px;box-shadow:0 6px 0 rgba(0,0,0,.18);border:4px solid var(--ink)}#hd .lg img{height:52px;display:block}
+#hd .ep{font-weight:900;font-size:30px;letter-spacing:.06em;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+/* personagens */
+.who{position:absolute;width:300px;height:760px;z-index:20}
+.who .char{width:300px;height:760px;display:block;overflow:visible}
+.tag{position:absolute;z-index:25;background:var(--ye);color:var(--ink);font-weight:800;font-size:24px;padding:6px 16px;border-radius:12px;border:4px solid var(--ink);white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+/* cartões e selos */
+.card{position:absolute;z-index:30;background:#fff;border:6px solid var(--ink);border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.22);color:var(--ink)}
+.pill{position:absolute;z-index:35;color:#fff;font-weight:900;font-size:38px;letter-spacing:.02em;padding:10px 26px;border-radius:16px;border:5px solid var(--ink);box-shadow:0 7px 0 rgba(0,0,0,.25);white-space:nowrap;text-transform:uppercase}
+.bubble{position:absolute;z-index:35;background:#fff;border:5px solid var(--ink);border-radius:30px;padding:14px 26px;font-weight:900;font-size:40px;color:var(--ink);box-shadow:0 7px 0 rgba(0,0,0,.2);white-space:nowrap}
+.bubble:after{content:'';position:absolute;bottom:-26px;width:34px;height:34px;background:#fff;border-right:5px solid var(--ink);border-bottom:5px solid var(--ink)}
+.bl:after{left:40px;transform:rotate(45deg) skew(10deg,10deg)}.br:after{right:40px;transform:rotate(45deg) skew(10deg,10deg)}
+.chip{display:inline-block;font-weight:800;font-size:29px;padding:8px 16px;border-radius:999px;border:4px solid var(--ink);margin:6px}
+.big{font-weight:900;line-height:1}
+/* legenda */
+#cap{position:absolute;left:40px;right:40px;top:1210px;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
+#cap span{font-weight:900;font-size:92px;line-height:1.05;text-transform:uppercase;color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;letter-spacing:-.01em}
+#cap span.on{color:var(--ye)}
+.fine{position:absolute;z-index:36;color:#fff;font-weight:700;font-size:24px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-align:center}
+</style></head><body>
+<div id="salon"><div class="stripes"></div>
+  <div class="shelf"></div>
+  <div class="abs" style="left:90px;top:330px;width:290px;height:90px">
+    <div class="bottle" style="left:0;width:44px;height:80px;background:#ED007E"></div><div class="bottle" style="left:60px;width:36px;height:62px;background:#00AEDA"></div>
+    <div class="bottle" style="left:112px;width:48px;height:86px;background:#fff;border:4px solid #e7c9cf"></div><div class="bottle" style="left:176px;width:34px;height:58px;background:#FFDC00"></div>
+    <div class="bottle" style="left:226px;width:46px;height:74px;background:#a855f7"></div></div>
+  <div class="mirror"></div>
+  <div class="bulb" style="left:640px;top:520px"></div><div class="bulb" style="left:640px;top:640px"></div><div class="bulb" style="left:640px;top:760px"></div>
+  <div class="bulb" style="left:978px;top:520px"></div><div class="bulb" style="left:978px;top:640px"></div><div class="bulb" style="left:978px;top:760px"></div>
+  <svg class="chair" viewBox="0 0 240 300"><rect x="40" y="0" width="160" height="150" rx="40" fill="#2b2233"/><rect x="20" y="130" width="200" height="60" rx="24" fill="#3a2f44"/><rect x="108" y="190" width="24" height="70" fill="#9aa0a6"/><ellipse cx="120" cy="268" rx="80" ry="16" fill="#9aa0a6"/></svg>
+  <div class="base"></div><div class="floor"></div>
+  <svg class="plant" width="110" height="160" viewBox="0 0 110 160"><path d="M55 90 C20 70 10 30 30 10 C40 40 50 50 55 90 C60 40 80 20 95 25 C90 55 75 75 55 90" fill="#2f9e5b"/><rect x="25" y="88" width="60" height="70" rx="10" fill="#f4f1ec" stroke="#e1d6cb" stroke-width="4"/></svg>
+</div>
+<div id="burst"><div id="rays"></div><div class="vig"></div><div id="sparks"></div></div>
+<div id="hd"><div class="lg"><img src="img/logo.png"></div><div class="ep">PRINT HOUSE EXPLICA · EP. 1</div></div>
+
+<div class="who" id="wC"></div><div class="tag" id="tC">CARLA · DONA DE SALÃO</div>
+<div class="who" id="wD"></div><div class="tag" id="tD" style="background:#fff">DESIGNER PRINT HOUSE</div>
+
+<!-- A -->
+<div class="pill" id="pA" style="left:250px;top:300px;background:var(--rd)">PROCURANDO GRÁFICA</div>
+<div class="bubble br" id="qA" style="left:560px;top:520px">QUAL GRÁFICA? 🤔</div>
+<!-- B: calendário -->
+<div class="card" id="cB" style="left:520px;top:330px;width:440px;height:430px;overflow:hidden">
+  <div style="background:var(--mag);color:#fff;text-align:center;font-weight:900;font-size:64px;padding:12px 0;border-bottom:6px solid var(--ink)">2027</div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:22px 26px">
+    <script>for(let i=0;i<35;i++)document.write(`<i style="display:block;height:38px;border-radius:8px;background:${i===12?'#FFD43B':'#efe9fb'};${i%7===0?'background:#ffd6ea':''}"></i>`)</script>
+  </div></div>
+<div class="pill" id="pB" style="left:560px;top:730px;background:var(--gr);font-size:32px">BRINDE PROS CLIENTES</div>
+<div class="bubble bl" id="qB" style="left:150px;top:420px">E AGORA?</div>
+<!-- C: cartões -->
+<div class="abs" id="cC" style="left:540px;top:380px;width:440px;height:360px;z-index:30">
+  <script>[[-14,30,40],[6,10,18],[ -2,0,0]].forEach(([r,x,y],k)=>document.write(`<div class="card" style="left:${x}px;top:${y}px;width:400px;height:240px;transform:rotate(${r}deg);border-radius:20px"><div style="position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:12px 0 0 12px;background:linear-gradient(#00AEDA 0 33%,#ED007E 33% 66%,#FFDC00 66%)"></div><div style="position:absolute;left:56px;top:46px;width:70px;height:70px;border-radius:50%;background:#1b1236"></div><div style="position:absolute;left:146px;top:56px;width:200px;height:20px;border-radius:10px;background:#1b1236"></div><div style="position:absolute;left:146px;top:92px;width:150px;height:14px;border-radius:7px;background:#cfc7e6"></div><div style="position:absolute;left:56px;top:160px;width:290px;height:12px;border-radius:6px;background:#e2dcf2"></div><div style="position:absolute;left:56px;top:186px;width:230px;height:12px;border-radius:6px;background:#e2dcf2"></div></div>`))</script>
+</div>
+<div class="pill" id="pC" style="left:600px;top:250px;background:var(--cy)">NETWORKING</div>
+<!-- D: print house tem tudo -->
+<div class="card" id="cD" style="left:80px;top:320px;width:920px;height:450px;text-align:center;padding-top:40px">
+  <img src="img/logo.png" style="height:120px"><div class="big" style="font-size:58px;margin-top:14px">TEM TUDO ISSO!</div>
+  <div style="margin-top:16px"><span class="chip" id="d1" style="background:#ffd6ea">CALENDÁRIOS</span><span class="chip" id="d2" style="background:#cdeffa">CARTÕES</span><span class="chip" id="d3" style="background:#fff1b8">ADESIVOS</span><span class="chip" id="d4" style="background:#d4f5df">BRINDES</span></div></div>
+<!-- E: arte do zero -->
+<div class="pill" id="pE" style="left:300px;top:300px;background:var(--rd)">NÃO TEM A ARTE?</div>
+<div class="card" id="cE" style="left:90px;top:400px;width:900px;height:390px">
+  <svg class="abs" style="left:40px;top:66px" width="250" height="250" viewBox="0 0 250 250"><path id="bz" d="M30 200 C 60 40, 190 40, 220 200" fill="none" stroke="#1b1236" stroke-width="12" stroke-linecap="round"/><line x1="30" y1="200" x2="60" y2="40" stroke="#ED007E" stroke-width="6"/><line x1="220" y1="200" x2="190" y2="40" stroke="#00AEDA" stroke-width="6"/><rect x="18" y="188" width="24" height="24" fill="#ED007E" stroke="#1b1236" stroke-width="4"/><rect x="208" y="188" width="24" height="24" fill="#ED007E" stroke="#1b1236" stroke-width="4"/><circle cx="60" cy="40" r="13" fill="#FFDC00" stroke="#1b1236" stroke-width="4"/><circle cx="190" cy="40" r="13" fill="#FFDC00" stroke="#1b1236" stroke-width="4"/></svg>
+  <div class="abs" style="left:320px;top:66px"><div style="font-weight:800;font-size:34px;color:#6b5a99">NOSSOS DESIGNERS</div><div class="big" style="font-size:84px;margin-top:10px">CRIAM<br>DO ZERO</div></div></div>
+<div class="pill" id="sE" style="left:620px;top:730px;background:var(--gr);font-size:50px;transform:rotate(-8deg)">SEM CUSTO*</div>
+<div class="fine" id="fE" style="left:90px;right:90px;top:860px">*Em pedidos acima de R$ 35. Não inclui logotipo nem roupas.</div>
+<!-- F: arte de IA -->
+<div class="pill" id="pF" style="left:330px;top:300px;background:#7b3fe4">FEZ COM IA? 🤖</div>
+<div class="card" id="cF" style="left:110px;top:400px;width:860px;height:430px;border-radius:24px">
+  <div class="abs" style="left:0;top:0;bottom:0;width:30px;border-radius:18px 0 0 18px;background:linear-gradient(#00AEDA 0 33%,#ED007E 33% 66%,#FFDC00 66%)"></div>
+  <div class="abs" style="left:70px;top:60px;width:110px;height:110px;border-radius:50%;background:#ffd6ea;border:5px solid #1b1236;display:flex;align-items:center;justify-content:center;font-size:54px">💅</div>
+  <div class="abs" id="t1" style="left:210px;top:66px;font-weight:900;font-size:56px">SALÃO DA <span id="w1a">CALRA</span><span id="w1b" style="display:none">CARLA</span></div>
+  <div class="abs" id="t2" style="left:210px;top:140px;font-weight:700;font-size:38px;color:#4a3d75"><span id="w2a">AGENDAMENOS</span><span id="w2b" style="display:none">AGENDAMENTOS</span> PELO WHATS</div>
+  <div class="abs" style="left:70px;top:236px;width:600px;height:18px;border-radius:9px;background:#e2dcf2"></div><div class="abs" style="left:70px;top:276px;width:480px;height:18px;border-radius:9px;background:#e2dcf2"></div>
+  <div class="abs" style="right:30px;bottom:26px;background:#efe9fb;border:4px solid #1b1236;border-radius:12px;font-weight:900;font-size:28px;padding:4px 14px">FEITO COM IA</div>
+  <svg class="abs" id="x1" style="left:500px;top:52px" width="230" height="96" viewBox="0 0 250 96"><ellipse cx="115" cy="48" rx="108" ry="40" fill="none" stroke="#e5323b" stroke-width="8"/></svg>
+  <svg class="abs" id="x2" style="left:196px;top:128px" width="300" height="76" viewBox="0 0 300 76"><ellipse cx="150" cy="38" rx="144" ry="32" fill="none" stroke="#e5323b" stroke-width="8"/></svg>
+</div>
+<div class="pill" id="sF" style="left:600px;top:780px;background:var(--gr);font-size:44px;transform:rotate(-6deg)">✓ REVISADO</div>
+<!-- G: preços -->
+<div class="pill" id="pG" style="left:370px;top:300px;background:var(--ye);color:var(--ink)">E O PREÇO?</div>
+<div class="card" id="g1" style="left:90px;top:410px;width:900px;height:210px;display:flex;align-items:center;justify-content:space-between;padding:0 44px"><div style="font-weight:800;font-size:40px;line-height:1.1">250 ADESIVOS<br><span style="color:#6b5a99;font-size:32px">3×3 cm</span></div><div class="big" style="font-size:88px;color:var(--mag)">R$ 59,90</div></div>
+<div class="card" id="g2" style="left:90px;top:660px;width:900px;height:210px;display:flex;align-items:center;justify-content:space-between;padding:0 44px"><div style="font-weight:800;font-size:40px;line-height:1.1">500 CARTÕES<br><span style="color:#6b5a99;font-size:32px">com verniz UV</span></div><div class="big" style="font-size:88px;color:var(--mag)">R$ 70,90</div></div>
+<!-- H: loja e horário -->
+<div class="card" id="h1" style="left:90px;top:380px;width:900px;height:210px;display:flex;align-items:center;gap:34px;padding:0 40px"><div style="font-size:96px">📍</div><div><div class="big" style="font-size:60px">LOJA EM COLOMBO</div><div style="font-weight:700;font-size:34px;color:#6b5a99;margin-top:6px">Retirada no local</div></div></div>
+<div class="card" id="h2" style="left:90px;top:630px;width:900px;height:210px;display:flex;align-items:center;gap:34px;padding:0 40px"><div style="font-size:96px">💬</div><div><div class="big" style="font-size:60px">ONLINE · 8H ÀS 21H</div><div style="font-weight:700;font-size:34px;color:#6b5a99;margin-top:6px">de segunda a sábado</div></div></div>
+<!-- I: final -->
+<div class="card" id="cI" style="left:90px;top:330px;width:900px;height:540px;text-align:center;padding-top:44px">
+  <img src="img/logo.png" style="height:150px"><div class="big" style="font-size:52px;margin-top:20px">PEÇA SEU ORÇAMENTO</div>
+  <div id="wa" style="display:inline-flex;align-items:center;gap:16px;margin-top:26px;background:#25D366;color:#fff;font-weight:900;font-size:50px;padding:16px 36px;border-radius:999px;border:5px solid var(--ink)"><svg width="58" height="58" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>(41) 99528-2807</div></div>
+<div class="pill" id="pI" style="left:290px;top:900px;background:var(--mag);font-size:32px">SEGUE: @PRIINT.HOUSE</div>
+
+<div id="cap"></div>
+<script src="chars.js"></script>
+<script src="times.js" onerror="0"></script>
+<script>
+const LINES = [
+ "Essa é a Carla. Ela tem um salão e tá precisando de uma gráfica.",
+ "Calendários de 2027 pra dar de brinde pros clientes…",
+ "e cartão de visita pra fazer aquele networking.",
+ "Aqui na Print House ela encontra tudo isso!",
+ "Não tem a arte? Nossos designers criam do zero, sem custo.",
+ "Fez a arte com IA? Pode mandar! A gente revisa tudo, porque a IA erra e nem sempre a gente percebe.",
+ "E o preço? 250 adesivos 3×3 por R$ 59,90. E 500 cartões de visita com verniz por R$ 70,90.",
+ "Tem loja em Colombo pra retirar e atendimento online das 8h às 21h, de segunda a sábado.",
+ "Chama a Print House no WhatsApp e faz o seu orçamento!",
+];
+// tempos estimados (substituídos por times.js quando a narração chega)
+let SEG = window.TIMES ? window.TIMES.map(([a, b], i) => ({ t0: a, t1: b, text: LINES[i] })) : (() => { let t = .4; return LINES.map(text => { const n = text.split(' ').length + (text.match(/\d/g) || []).length * .25; const d = n / 2.6; const s = { t0: t, t1: t + d, text }; t += d + .38; return s; }); })();
+const DUR = window.DUR || +(SEG[SEG.length - 1].t1 + 2.2).toFixed(2);
+SEG.forEach(s => { const ws = s.text.split(' '); const wt = ws.map(w => w.replace(/[^\wÀ-ú]/g, '').length + 2.4); const tot = wt.reduce((a, b) => a + b, 0); let acc = s.t0;
+  s.words = ws.map((w, i) => { const st = acc; acc += (s.t1 - s.t0) * wt[i] / tot; return { w, st, en: acc }; });
+  s.chunks = []; let cur = []; s.words.forEach(o => { const len = cur.map(x => x.w).join(' ').length; if (cur.length && (cur.length >= 3 || len + o.w.length > 15 || (/[,.:?!…]$/.test(cur[cur.length - 1].w)))) { s.chunks.push(cur); cur = []; } cur.push(o); }); if (cur.length) s.chunks.push(cur); });
+const W = (i, needle) => { const o = SEG[i].words.find(o => o.w.toLowerCase().replace(/[^\wÀ-ú$]/g, '').startsWith(needle.toLowerCase())); return o ? o.st : SEG[i].t0; };
+const $ = s => document.getElementById(s);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => cl((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ST = i => SEG[i].t0 - .12, EN = i => (SEG[i + 1] ? SEG[i + 1].t0 - .12 : DUR + 9);
+// mostra entre [a,b) com "pop" na entrada e saída rápida
+function show(el, t, a, b, rot = 0, from = 'pop') { const i = prog(t, a, .4), o = prog(t, b - .22, .22); const vis = t >= a && t < b; if (el._d === undefined) el._d = el.style.display === 'none' ? '' : el.style.display; el.style.display = vis ? el._d : 'none'; if (!vis) return;
+  const sc = i <= 0 ? 0 : back(i); const out = 1 - eo(o); el.style.opacity = cl(i * 3) * out;
+  el.style.transform = from === 'up' ? `translateY(${(1 - eo(i)) * 80}px) rotate(${rot}deg)` : `rotate(${rot}deg) scale(${(.3 + .7 * sc) * (.85 + .15 * out)})`; }
+// personagens
+$('wC').innerHTML = person('C', { skin: '#eab48f', skinDark: '#d39a74', hair: '#3a2316', hairStyle: 'long', top: '#16a39a', sleeve: '#11887f', topStyle: 'blouse', pants: '#262a33' });
+$('wD').innerHTML = person('D', { skin: '#b97a52', skinDark: '#a0623f', hair: '#1c1714', hairStyle: 'short', top: '#17181b', sleeve: '#2c2d33', topStyle: 'tee', pants: '#2f5e9e', stripe: true });
+// brilhos
+let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280; const SP = [];
+for (let i = 0; i < 22; i++) { const e = document.createElement('span'); e.className = 'spark'; e.textContent = '✦'; e.style.left = (rnd() * 1040) + 'px'; e.style.top = (rnd() * 1300) + 'px'; e.style.fontSize = (14 + rnd() * 26) + 'px'; $('sparks').appendChild(e); SP.push({ e, ph: rnd() * 6, sp: 1 + rnd() * 2 }); }
+let lastCap = '';
+function seek(t) {
+  // fundo: salão nas 3 primeiras frases, raios depois
+  const bz = eo(prog(t, ST(3) - .1, .45)); $('burst').style.opacity = bz; $('salon').style.opacity = 1 - bz;
+  $('rays').style.transform = `rotate(${t * 4}deg)`; SP.forEach(s => s.e.style.opacity = .25 + .55 * Math.abs(Math.sin(t * s.sp + s.ph)));
+  // Carla
+  const blinkC = (t % 3.7) < .12 ? 1 : 0, blinkD = ((t + 1.3) % 4.1) < .12 ? 1 : 0;
+  const ci = eo(prog(t, 0, .7)); let cx = -360 + 460 * ci, cy = 560, cs = 1;
+  if (t > ST(3)) { const k = eo(prog(t, ST(3), .5)); cx = 100 - 50 * k; cs = 1 - .12 * k; cy = 560 + 180 * k; }
+  if (t > ST(8)) { const k = eo(prog(t, ST(8), .5)); cx = 60 + 10 * k; }
+  $('wC').style.transform = `translate(${cx}px, ${cy}px) scale(${cs})`; $('wC').style.transformOrigin = '150px 760px'; $('wC').style.left = '0px'; $('wC').style.top = '0px';
+  let pC = { blink: blinkC, bob: Math.sin(t * 2.2) * 3 };
+  if (t < ST(1)) pC = { ...pC, aR: -12 + Math.sin(t * 8) * 6 * (1 - prog(t, .8, .3)), aL: 6, mouth: 'smile' };
+  else if (t < ST(2)) pC = { ...pC, aR: 22, fR: 160, mouth: 'flat', tilt: 6, brow: 4 };
+  else if (t < ST(3)) pC = { ...pC, aR: -88, fR: -4, mouth: 'smile' };
+  else if (t < ST(4)) pC = { ...pC, aL: 150 + Math.sin(t * 9) * 8, aR: -150 - Math.sin(t * 9) * 8, mouth: 'open' };
+  else if (t < ST(5)) pC = { ...pC, aR: 22, fR: 160, mouth: 'flat', tilt: -5 };
+  else if (t < ST(6)) pC = { ...pC, aR: -40, fR: -90, mouth: 'smile', tilt: 4 };
+  else if (t < ST(7)) pC = { ...pC, mouth: 'open', brow: 8, aL: 20, fL: -130, aR: -20, fR: 130 };
+  else if (t < ST(8)) pC = { ...pC, aR: -30, fR: -60, mouth: 'smile' };
+  else pC = { ...pC, aR: -150 - Math.sin(t * 7) * 14, aL: 10, mouth: 'open' };
+  pose('C', pC);
+  // telefone na mão da Carla na cena da IA
+  $('C-propR').innerHTML = (t >= ST(5) && t < EN(5)) ? '<rect x="186" y="420" width="44" height="76" rx="8" fill="#1b1236"/><rect x="191" y="428" width="34" height="58" rx="4" fill="#9be3f5"/>' : '';
+  // Designer
+  const di = eo(prog(t, ST(3), .6)); const dx = 1100 - 360 * di;
+  $('wD').style.transform = `translate(${dx}px, 740px) scale(.88)`; $('wD').style.transformOrigin = '150px 760px'; $('wD').style.left = '0px'; $('wD').style.top = '0px';
+  let pD = { blink: blinkD, bob: Math.sin(t * 2.4 + 1) * 3, mouth: 'smile' };
+  if (t < ST(4)) pD = { ...pD, aL: 30 + Math.sin(t * 6) * 10, aR: -150 + Math.sin(t * 8) * 10, mouth: 'open' };
+  else if (t < ST(5)) pD = { ...pD, aL: 125, fL: 10 };
+  else if (t < ST(6)) pD = { ...pD, aR: -160, fR: 0, aL: 10 };
+  else if (t < ST(7)) pD = { ...pD, aL: 125, fL: -40, mouth: 'open' };
+  else if (t < ST(8)) pD = { ...pD, aL: 110, fL: 20 };
+  else pD = { ...pD, aR: -150 - Math.sin(t * 7 + 1) * 14, aL: 15, mouth: 'open' };
+  pose('D', pD);
+  // etiquetas sobre as cabeças
+  show($('tC'), t, .6, ST(3));
+  $('tC').style.left = (cx + 20) + 'px'; $('tC').style.top = (cy - 30) + 'px';
+  show($('tD'), t, ST(3) + .4, ST(4) + 1.5); $('tD').style.left = (dx - 40) + 'px'; $('tD').style.top = '790px';
+  // cenas
+  show($('pA'), t, W(0, 'precisando') - .1, EN(0), -2); show($('qA'), t, W(0, 'gráfica') - .1, EN(0), 2);
+  show($('cB'), t, ST(1), EN(1), 3); show($('pB'), t, W(1, 'brinde') - .1, EN(1), -3); show($('qB'), t, ST(1) + .5, EN(1), -3);
+  show($('cC'), t, ST(2), EN(2), 0, 'up'); show($('pC'), t, W(2, 'networking') - .2, EN(2), 3);
+  show($('cD'), t, ST(3) + .2, EN(3)); ['d1', 'd2', 'd3', 'd4'].forEach((d, k) => { const x = prog(t, ST(3) + .7 + k * .22, .35); $(d).style.transform = `scale(${x <= 0 ? 0 : back(x)})`; $(d).style.display = 'inline-block'; });
+  show($('pE'), t, ST(4), EN(4), -2); show($('cE'), t, ST(4) + .3, EN(4), 0, 'up'); show($('sE'), t, W(4, 'custo') - .15, EN(4), -8); show($('fE'), t, W(4, 'custo'), EN(4), 0, 'up');
+  const bzp = eo(prog(t, ST(4) + .5, 1.2)); $('bz').style.strokeDasharray = 300; $('bz').style.strokeDashoffset = 300 * (1 - bzp);
+  show($('pF'), t, ST(5), EN(5), -2); show($('cF'), t, ST(5) + .3, EN(5), 0, 'up');
+  const rv = W(5, 'revisa'), fixT = W(5, 'percebe') - .2; const fixed = t >= fixT;
+  $('x1').style.display = $('x2').style.display = (t >= rv - .1 && !fixed) ? '' : 'none';
+  $('x1').style.transform = $('x2').style.transform = `scale(${t >= rv - .1 ? back(prog(t, rv - .1, .35)) : 0})`;
+  $('w1a').style.display = $('w2a').style.display = fixed ? 'none' : ''; $('w1b').style.display = $('w2b').style.display = fixed ? '' : 'none';
+  show($('sF'), t, fixT, EN(5), -6);
+  show($('pG'), t, ST(6), EN(6), -2); show($('g1'), t, W(6, '250') - .1, EN(6), -1.5); show($('g2'), t, W(6, '500') - .1, EN(6), 1.5);
+  show($('h1'), t, W(7, 'colombo') - .4, EN(7), -1.5); show($('h2'), t, W(7, 'online') - .2, EN(7), 1.5);
+  show($('cI'), t, ST(8), DUR + 9); show($('pI'), t, W(8, 'orçamento'), DUR + 9, -2);
+  $('wa').style.transform = `scale(${t > W(8, 'whatsapp') ? 1 + .05 * Math.sin((t - W(8, 'whatsapp')) * 6) : 1})`;
+  // legenda
+  let html = '';
+  for (const s of SEG) { if (t < s.t0 - .05 || t > s.t1 + .3) continue; let ch = s.chunks[0]; for (const c of s.chunks) if (t >= c[0].st - .05) ch = c; html = ch.map(o => `<span class="${t >= o.st && t < o.en + (o === ch[ch.length - 1] ? .35 : 0) ? 'on' : ''}">${o.w}</span>`).join(''); }
+  if (html !== lastCap) { $('cap').innerHTML = html; lastCap = html; }
+}
+window.DUR_FINAL = DUR;
+seek(0);
+</script></body></html>
