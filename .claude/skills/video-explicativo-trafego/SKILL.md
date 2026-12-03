@@ -47,6 +47,8 @@ copiar o **formato**, nunca os personagens, nomes ou a marca de outro canal.
 2. Ajustar as cenas no `seek(t)`: cada elemento aparece pela fala (`ST(i)`/`EN(i)`) ou pela palavra (`W(i, 'palavra')`).
 3. Prévia sem voz: `node render.js preview 3,12,25,40` (quadros) ou `DUR=50 node render.js video previa.mp4`.
 4. Com a narração: `python3 sync.py narracao.mp3 [--musica fundo.mp3]`. O script acha as frases pelas pausas, gera `times.js`, renderiza e junta a voz. Música só se for livre de direitos para anúncio.
+5. A pontuação da legenda (`LINES`) precisa bater com a do roteiro falado: cada vírgula ou ponto vira um trecho, e o vídeo encaixa cada trecho no pedaço de fala certo. Números da legenda têm a pronúncia no mapa `FALA` do `video.html`.
+6. Ep. 1 foi narrado no ElevenLabs (voz "Spuds Oxley - Grandpa"). Para a série ficar com a mesma cara, usar a mesma voz.
 
 ## Tráfego
 Postar como Reels e turbinar com o objetivo **Mais mensagens (WhatsApp)**, público num raio de 20 km de Colombo e orçamento a partir de R$ 15 por dia. Deixar uma resposta rápida pronta no WhatsApp para quem chegar pelo anúncio.

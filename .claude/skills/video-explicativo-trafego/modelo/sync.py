@@ -38,10 +38,10 @@ for k in range(1, K + 1):
 cuts, j = [], n
 for k in range(K, 0, -1): i = prv[k][j]; cuts.append((i, j)); j = i
 cuts.reverse()
-times = [[round(chunks[i][0], 2), round(chunks[j - 1][1], 2)] for i, j in cuts]
+times = [[round(chunks[i][0], 2), round(chunks[j - 1][1], 2), [[round(x, 2), round(y, 2)] for x, y in chunks[i:j]]] for i, j in cuts]
 total = round(dur + 1.8, 2)
 open(os.path.join(D, 'times.js'), 'w').write(f'window.TIMES = {json.dumps(times)}; window.DUR = {total};')
-for (a, b), l in zip(times, lines): print(f'{a:6.2f}-{b:6.2f}  {l[:70]}')
+for (a, b, _), l in zip(times, lines): print(f'{a:6.2f}-{b:6.2f}  {l[:70]}')
 print('duração:', total)
 if so_tempos: sys.exit(0)
 mudo = os.path.join(D, 'video-mudo.mp4'); final = os.path.join(D, 'print-house-explica-ep1.mp4')

@@ -131,15 +131,39 @@ const LINES = [
  "Aqui na Print House ela encontra tudo isso!",
  "Não tem a arte? Nossos designers criam do zero, sem custo.",
  "Fez a arte com IA? Pode mandar! A gente revisa tudo, porque a IA erra e nem sempre a gente percebe.",
- "E o preço? 250 adesivos 3×3 por R$ 59,90. E 500 cartões de visita com verniz por R$ 70,90.",
- "Tem loja em Colombo pra retirar e atendimento online das 8h às 21h, de segunda a sábado.",
+ "E o preço? 250 adesivos 3×3, por R$ 59,90. E 500 cartões de visita com verniz, por R$ 70,90.",
+ "Tem loja em Colombo pra retirar, e atendimento online das 8h às 21h, de segunda a sábado.",
  "Chama a Print House no WhatsApp e faz o seu orçamento!",
 ];
 // tempos estimados (substituídos por times.js quando a narração chega)
-let SEG = window.TIMES ? window.TIMES.map(([a, b], i) => ({ t0: a, t1: b, text: LINES[i] })) : (() => { let t = .4; return LINES.map(text => { const n = text.split(' ').length + (text.match(/\d/g) || []).length * .25; const d = n / 2.6; const s = { t0: t, t1: t + d, text }; t += d + .38; return s; }); })();
+let SEG = window.TIMES ? window.TIMES.map(([a, b, parts], i) => ({ t0: a, t1: b, parts, text: LINES[i] })) : (() => { let t = .4; return LINES.map(text => { const n = text.split(' ').length + (text.match(/\d/g) || []).length * .25; const d = n / 2.6; const s = { t0: t, t1: t + d, text }; t += d + .38; return s; }); })();
 const DUR = window.DUR || +(SEG[SEG.length - 1].t1 + 2.2).toFixed(2);
-SEG.forEach(s => { const ws = s.text.split(' '); const wt = ws.map(w => w.replace(/[^\wÀ-ú]/g, '').length + 2.4); const tot = wt.reduce((a, b) => a + b, 0); let acc = s.t0;
-  s.words = ws.map((w, i) => { const st = acc; acc += (s.t1 - s.t0) * wt[i] / tot; return { w, st, en: acc }; });
+// tamanho "falado" de cada palavra da legenda (números são lidos por extenso)
+const FALA = { '2027': 'dois mil e vinte e sete', '250': 'duzentos e cinquenta', '3×3': 'três por três', 'R$': '', '59,90': 'cinquenta e nove e noventa', '500': 'quinhentos', '70,90': 'setenta e noventa', '8h': 'oito', '21h': 'vinte e uma' };
+const falado = w => { const k = w.replace(/[.,!?…:]+$/, ''); return (k in FALA ? FALA[k] : k).replace(/[^\wÀ-ú]/g, '').length + (k === 'R$' ? .6 : 2.4); };
+// converte "fração da fala" em tempo, pulando as pausas dentro da frase
+const tempoNaFala = (s, f) => { const ps = s.parts && s.parts.length ? s.parts : [[s.t0, s.t1]]; const tot = ps.reduce((a, [x, y]) => a + (y - x), 0); let r = f * tot; for (const [x, y] of ps) { if (r <= y - x) return x + r; r -= y - x; } return ps[ps.length - 1][1]; };
+// encaixa cada trecho entre pontuações num grupo de pedaços de fala (programação dinâmica)
+function fatiar(s) {
+  const ws = s.text.split(' '); const wt = ws.map(falado); const parts = s.parts && s.parts.length ? s.parts : [[s.t0, s.t1]];
+  const fr = []; let cur = [];
+  ws.forEach((w, i) => { cur.push(i); if (/[,.?!…:]$/.test(w)) { fr.push(cur); cur = []; } }); if (cur.length) fr.push(cur);
+  const P = fr.length, N = parts.length;
+  const peso = fr.map(f => f.reduce((a, i) => a + wt[i], 0)), totP = peso.reduce((a, b) => a + b, 0), fala = parts.reduce((a, [x, y]) => a + y - x, 0);
+  let grupos = null;
+  if (P > 1 && N >= P) {
+    const INF = 1e9, best = [...Array(P + 1)].map(() => Array(N + 1).fill(INF)), prv = [...Array(P + 1)].map(() => Array(N + 1).fill(0)); best[0][0] = 0;
+    for (let k = 1; k <= P; k++) for (let j = k; j <= N; j++) for (let i = k - 1; i < j; i++) { if (best[k - 1][i] >= INF) continue;
+      const d = parts.slice(i, j).reduce((a, [x, y]) => a + y - x, 0), e = fala * peso[k - 1] / totP, gap = j < N ? parts[j][0] - parts[j - 1][1] : 0;
+      const c = best[k - 1][i] + (d - e) ** 2 - 1.5 * gap; if (c < best[k][j]) { best[k][j] = c; prv[k][j] = i; } }
+    grupos = []; let j = N; for (let k = P; k > 0; k--) { const i = prv[k][j]; grupos.unshift(parts.slice(i, j)); j = i; }
+  }
+  s.words = [];
+  fr.forEach((f, k) => { const sub = { parts: grupos ? grupos[k] : null, t0: s.t0, t1: s.t1 };
+    if (!grupos) { const a0 = fr.slice(0, k).reduce((a, g) => a + g.reduce((b, i) => b + wt[i], 0), 0); let acc = a0; f.forEach(i => { const st = tempoNaFala(s, acc / totP); acc += wt[i]; s.words.push({ w: ws[i], st, en: tempoNaFala(s, acc / totP) }); }); return; }
+    const tot = f.reduce((a, i) => a + wt[i], 0); let acc = 0; f.forEach(i => { const st = tempoNaFala(sub, acc / tot); acc += wt[i]; s.words.push({ w: ws[i], st, en: tempoNaFala(sub, acc / tot) }); }); });
+}
+SEG.forEach(s => { fatiar(s);
   s.chunks = []; let cur = []; s.words.forEach(o => { const len = cur.map(x => x.w).join(' ').length; if (cur.length && (cur.length >= 3 || len + o.w.length > 15 || (/[,.:?!…]$/.test(cur[cur.length - 1].w)))) { s.chunks.push(cur); cur = []; } cur.push(o); }); if (cur.length) s.chunks.push(cur); });
 const W = (i, needle) => { const o = SEG[i].words.find(o => o.w.toLowerCase().replace(/[^\wÀ-ú$]/g, '').startsWith(needle.toLowerCase())); return o ? o.st : SEG[i].t0; };
 const $ = s => document.getElementById(s);
