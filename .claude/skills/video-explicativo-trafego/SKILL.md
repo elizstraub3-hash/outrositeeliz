@@ -18,15 +18,16 @@ copiar o **formato**, nunca os personagens, nomes ou a marca de outro canal.
 - Área segura para anúncio: textos importantes entre y 260 e y 1300. Embaixo fica o botão do anúncio.
 - Sem botões falsos ("seguir", "curtir") nem marca d'água de outro app, por causa das regras de anúncio do Meta.
 
-## Estrutura do roteiro (9 falas, uma por linha)
-1. Persona e necessidade ("Essa é a Carla. Ela tem um salão e tá precisando de uma gráfica.")
-2. e 3. Produtos que ela precisa (calendários de brinde, cartão de visita…)
-4. Virada: "Aqui na Print House ela encontra tudo isso!"
-5. Diferencial: arte criada pelos designers, sem custo*
-6. Objeção: "Fez a arte com IA? A gente revisa", mostrando erros de digitação circulados e o selo "✓ REVISADO"
-7. Preço-âncora (dois produtos, com valor)
-8. Loja em Colombo para retirada e horário do atendimento online
-9. Chamada: WhatsApp (41) 99528-2807
+## Estrutura do roteiro (10 falas, uma por linha)
+1. Gancho local, pedido por Eliz: "Você é de Colombo e região e tá procurando uma gráfica rápida?" (busca digitando no celular e selo "📍 COLOMBO E REGIÃO")
+2. Persona: "Essa é a Carla, dona de um salão, e ela tava procurando também."
+3. e 4. Produtos que ela precisa (calendários de brinde, cartão de visita…)
+5. Virada: "Aqui na Print House ela encontra tudo isso!"
+6. Diferencial: arte criada pelos designers, sem custo*
+7. Objeção: "Fez a arte com IA? A gente revisa", mostrando erros de digitação circulados e o selo "✓ REVISADO"
+8. Preço-âncora (dois produtos, com valor)
+9. Loja em Colombo para retirada e horário do atendimento online
+10. Chamada: WhatsApp (41) 99528-2807
 
 ## Regras de conteúdo
 - Preços **sempre conferidos em `js/produtos.js`** antes de usar, terminando em ,90.

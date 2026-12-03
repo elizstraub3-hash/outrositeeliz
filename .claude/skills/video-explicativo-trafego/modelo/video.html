@@ -62,6 +62,10 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;b
 <div class="who" id="wC"></div><div class="tag" id="tC">CARLA · DONA DE SALÃO</div>
 <div class="who" id="wD"></div><div class="tag" id="tD" style="background:#fff">DESIGNER PRINT HOUSE</div>
 
+<!-- gancho -->
+<div class="card" id="cS" style="left:350px;top:370px;width:700px;height:116px;border-radius:999px;display:flex;align-items:center;gap:16px;padding:0 30px"><span style="font-size:48px">🔍</span><span id="typ" style="font-weight:800;font-size:37px;white-space:nowrap"></span><span id="caret" style="font-weight:400;font-size:44px">|</span></div>
+<div class="pill" id="pS" style="left:470px;top:560px;background:var(--mag)">📍 COLOMBO E REGIÃO</div>
+<div class="pill" id="pS2" style="left:560px;top:700px;background:var(--ye);color:var(--ink)">GRÁFICA RÁPIDA?</div>
 <!-- A -->
 <div class="pill" id="pA" style="left:250px;top:300px;background:var(--rd)">PROCURANDO GRÁFICA</div>
 <div class="bubble br" id="qA" style="left:560px;top:520px">QUAL GRÁFICA? 🤔</div>
@@ -120,7 +124,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;b
 <script src="times.js" onerror="0"></script>
 <script>
 const LINES = [
- "Essa é a Carla. Ela tem um salão e tá precisando de uma gráfica.",
+ "Você é de Colombo e região e tá procurando uma gráfica rápida?",
+ "Essa é a Carla, dona de um salão, e ela tava procurando também.",
  "Calendários de 2027 pra dar de brinde pros clientes…",
  "e cartão de visita pra fazer aquele networking.",
  "Aqui na Print House ela encontra tudo isso!",
@@ -156,59 +161,62 @@ for (let i = 0; i < 22; i++) { const e = document.createElement('span'); e.class
 let lastCap = '';
 function seek(t) {
   // fundo: salão nas 3 primeiras frases, raios depois
-  const bz = eo(prog(t, ST(3) - .1, .45)); $('burst').style.opacity = bz; $('salon').style.opacity = 1 - bz;
+  const bz = eo(prog(t, ST(4) - .1, .45)); $('burst').style.opacity = bz; $('salon').style.opacity = 1 - bz;
   $('rays').style.transform = `rotate(${t * 4}deg)`; SP.forEach(s => s.e.style.opacity = .25 + .55 * Math.abs(Math.sin(t * s.sp + s.ph)));
   // Carla
   const blinkC = (t % 3.7) < .12 ? 1 : 0, blinkD = ((t + 1.3) % 4.1) < .12 ? 1 : 0;
   const ci = eo(prog(t, 0, .7)); let cx = -360 + 460 * ci, cy = 560, cs = 1;
-  if (t > ST(3)) { const k = eo(prog(t, ST(3), .5)); cx = 100 - 50 * k; cs = 1 - .12 * k; cy = 560 + 180 * k; }
-  if (t > ST(8)) { const k = eo(prog(t, ST(8), .5)); cx = 60 + 10 * k; }
+  if (t > ST(4)) { const k = eo(prog(t, ST(4), .5)); cx = 100 - 50 * k; cs = 1 - .12 * k; cy = 560 + 180 * k; }
+  if (t > ST(9)) { const k = eo(prog(t, ST(9), .5)); cx = 60 + 10 * k; }
   $('wC').style.transform = `translate(${cx}px, ${cy}px) scale(${cs})`; $('wC').style.transformOrigin = '150px 760px'; $('wC').style.left = '0px'; $('wC').style.top = '0px';
   let pC = { blink: blinkC, bob: Math.sin(t * 2.2) * 3 };
-  if (t < ST(1)) pC = { ...pC, aR: -12 + Math.sin(t * 8) * 6 * (1 - prog(t, .8, .3)), aL: 6, mouth: 'smile' };
-  else if (t < ST(2)) pC = { ...pC, aR: 22, fR: 160, mouth: 'flat', tilt: 6, brow: 4 };
-  else if (t < ST(3)) pC = { ...pC, aR: -88, fR: -4, mouth: 'smile' };
-  else if (t < ST(4)) pC = { ...pC, aL: 150 + Math.sin(t * 9) * 8, aR: -150 - Math.sin(t * 9) * 8, mouth: 'open' };
-  else if (t < ST(5)) pC = { ...pC, aR: 22, fR: 160, mouth: 'flat', tilt: -5 };
-  else if (t < ST(6)) pC = { ...pC, aR: -40, fR: -90, mouth: 'smile', tilt: 4 };
-  else if (t < ST(7)) pC = { ...pC, mouth: 'open', brow: 8, aL: 20, fL: -130, aR: -20, fR: 130 };
-  else if (t < ST(8)) pC = { ...pC, aR: -30, fR: -60, mouth: 'smile' };
+  if (t < ST(1)) pC = { ...pC, aR: -40, fR: -90, mouth: 'flat', tilt: 5, brow: 3 };
+  else if (t < ST(2)) pC = { ...pC, aR: -12 + Math.sin(t * 8) * 6 * (1 - prog(t, ST(1) + .8, .3)), aL: 6, mouth: 'smile' };
+  else if (t < ST(3)) pC = { ...pC, aR: 22, fR: 160, mouth: 'flat', tilt: 6, brow: 4 };
+  else if (t < ST(4)) pC = { ...pC, aR: -88, fR: -4, mouth: 'smile' };
+  else if (t < ST(5)) pC = { ...pC, aL: 150 + Math.sin(t * 9) * 8, aR: -150 - Math.sin(t * 9) * 8, mouth: 'open' };
+  else if (t < ST(6)) pC = { ...pC, aR: 22, fR: 160, mouth: 'flat', tilt: -5 };
+  else if (t < ST(7)) pC = { ...pC, aR: -40, fR: -90, mouth: 'smile', tilt: 4 };
+  else if (t < ST(8)) pC = { ...pC, mouth: 'open', brow: 8, aL: 20, fL: -130, aR: -20, fR: 130 };
+  else if (t < ST(9)) pC = { ...pC, aR: -30, fR: -60, mouth: 'smile' };
   else pC = { ...pC, aR: -150 - Math.sin(t * 7) * 14, aL: 10, mouth: 'open' };
   pose('C', pC);
   // telefone na mão da Carla na cena da IA
-  $('C-propR').innerHTML = (t >= ST(5) && t < EN(5)) ? '<rect x="186" y="420" width="44" height="76" rx="8" fill="#1b1236"/><rect x="191" y="428" width="34" height="58" rx="4" fill="#9be3f5"/>' : '';
+  $('C-propR').innerHTML = ((t >= ST(6) && t < EN(6)) || t < ST(1)) ? '<rect x="186" y="420" width="44" height="76" rx="8" fill="#1b1236"/><rect x="191" y="428" width="34" height="58" rx="4" fill="#9be3f5"/>' : '';
   // Designer
-  const di = eo(prog(t, ST(3), .6)); const dx = 1100 - 360 * di;
+  const di = eo(prog(t, ST(4), .6)); const dx = 1100 - 360 * di;
   $('wD').style.transform = `translate(${dx}px, 740px) scale(.88)`; $('wD').style.transformOrigin = '150px 760px'; $('wD').style.left = '0px'; $('wD').style.top = '0px';
   let pD = { blink: blinkD, bob: Math.sin(t * 2.4 + 1) * 3, mouth: 'smile' };
-  if (t < ST(4)) pD = { ...pD, aL: 30 + Math.sin(t * 6) * 10, aR: -150 + Math.sin(t * 8) * 10, mouth: 'open' };
-  else if (t < ST(5)) pD = { ...pD, aL: 125, fL: 10 };
-  else if (t < ST(6)) pD = { ...pD, aR: -160, fR: 0, aL: 10 };
-  else if (t < ST(7)) pD = { ...pD, aL: 125, fL: -40, mouth: 'open' };
-  else if (t < ST(8)) pD = { ...pD, aL: 110, fL: 20 };
+  if (t < ST(5)) pD = { ...pD, aL: 30 + Math.sin(t * 6) * 10, aR: -150 + Math.sin(t * 8) * 10, mouth: 'open' };
+  else if (t < ST(6)) pD = { ...pD, aL: 125, fL: 10 };
+  else if (t < ST(7)) pD = { ...pD, aR: -160, fR: 0, aL: 10 };
+  else if (t < ST(8)) pD = { ...pD, aL: 125, fL: -40, mouth: 'open' };
+  else if (t < ST(9)) pD = { ...pD, aL: 110, fL: 20 };
   else pD = { ...pD, aR: -150 - Math.sin(t * 7 + 1) * 14, aL: 15, mouth: 'open' };
   pose('D', pD);
   // etiquetas sobre as cabeças
-  show($('tC'), t, .6, ST(3));
+  show($('tC'), t, ST(1), ST(4));
   $('tC').style.left = (cx + 20) + 'px'; $('tC').style.top = (cy - 30) + 'px';
-  show($('tD'), t, ST(3) + .4, ST(4) + 1.5); $('tD').style.left = (dx - 40) + 'px'; $('tD').style.top = '790px';
+  show($('tD'), t, ST(4) + .4, ST(5) + 1.5); $('tD').style.left = (dx - 40) + 'px'; $('tD').style.top = '790px';
   // cenas
-  show($('pA'), t, W(0, 'precisando') - .1, EN(0), -2); show($('qA'), t, W(0, 'gráfica') - .1, EN(0), 2);
-  show($('cB'), t, ST(1), EN(1), 3); show($('pB'), t, W(1, 'brinde') - .1, EN(1), -3); show($('qB'), t, ST(1) + .5, EN(1), -3);
-  show($('cC'), t, ST(2), EN(2), 0, 'up'); show($('pC'), t, W(2, 'networking') - .2, EN(2), 3);
-  show($('cD'), t, ST(3) + .2, EN(3)); ['d1', 'd2', 'd3', 'd4'].forEach((d, k) => { const x = prog(t, ST(3) + .7 + k * .22, .35); $(d).style.transform = `scale(${x <= 0 ? 0 : back(x)})`; $(d).style.display = 'inline-block'; });
-  show($('pE'), t, ST(4), EN(4), -2); show($('cE'), t, ST(4) + .3, EN(4), 0, 'up'); show($('sE'), t, W(4, 'custo') - .15, EN(4), -8); show($('fE'), t, W(4, 'custo'), EN(4), 0, 'up');
-  const bzp = eo(prog(t, ST(4) + .5, 1.2)); $('bz').style.strokeDasharray = 300; $('bz').style.strokeDashoffset = 300 * (1 - bzp);
-  show($('pF'), t, ST(5), EN(5), -2); show($('cF'), t, ST(5) + .3, EN(5), 0, 'up');
-  const rv = W(5, 'revisa'), fixT = W(5, 'percebe') - .2; const fixed = t >= fixT;
+  show($('cS'), t, .5, EN(0), 0, 'up'); const q = 'gráfica rápida em Colombo'; const nT = Math.floor(cl((t - .9) / 2.2) * q.length); $('typ').textContent = q.slice(0, nT); $('caret').style.opacity = (t * 2 % 1) < .5 ? 1 : 0;
+  show($('pS'), t, W(0, 'colombo') - .1, EN(0), -3); show($('pS2'), t, W(0, 'gráfica') - .1, EN(0), 3);
+  show($('pA'), t, W(1, 'procurando') - .1, EN(1), -2); show($('qA'), t, W(1, 'também') - .1, EN(1), 2);
+  show($('cB'), t, ST(2), EN(2), 3); show($('pB'), t, W(2, 'brinde') - .1, EN(2), -3); show($('qB'), t, ST(2) + .5, EN(2), -3);
+  show($('cC'), t, ST(3), EN(3), 0, 'up'); show($('pC'), t, W(3, 'networking') - .2, EN(3), 3);
+  show($('cD'), t, ST(4) + .2, EN(4)); ['d1', 'd2', 'd3', 'd4'].forEach((d, k) => { const x = prog(t, ST(4) + .7 + k * .22, .35); $(d).style.transform = `scale(${x <= 0 ? 0 : back(x)})`; $(d).style.display = 'inline-block'; });
+  show($('pE'), t, ST(5), EN(5), -2); show($('cE'), t, ST(5) + .3, EN(5), 0, 'up'); show($('sE'), t, W(5, 'custo') - .15, EN(5), -8); show($('fE'), t, W(5, 'custo'), EN(5), 0, 'up');
+  const bzp = eo(prog(t, ST(5) + .5, 1.2)); $('bz').style.strokeDasharray = 300; $('bz').style.strokeDashoffset = 300 * (1 - bzp);
+  show($('pF'), t, ST(6), EN(6), -2); show($('cF'), t, ST(6) + .3, EN(6), 0, 'up');
+  const rv = W(6, 'revisa'), fixT = W(6, 'percebe') - .2; const fixed = t >= fixT;
   $('x1').style.display = $('x2').style.display = (t >= rv - .1 && !fixed) ? '' : 'none';
   $('x1').style.transform = $('x2').style.transform = `scale(${t >= rv - .1 ? back(prog(t, rv - .1, .35)) : 0})`;
   $('w1a').style.display = $('w2a').style.display = fixed ? 'none' : ''; $('w1b').style.display = $('w2b').style.display = fixed ? '' : 'none';
-  show($('sF'), t, fixT, EN(5), -6);
-  show($('pG'), t, ST(6), EN(6), -2); show($('g1'), t, W(6, '250') - .1, EN(6), -1.5); show($('g2'), t, W(6, '500') - .1, EN(6), 1.5);
-  show($('h1'), t, W(7, 'colombo') - .4, EN(7), -1.5); show($('h2'), t, W(7, 'online') - .2, EN(7), 1.5);
-  show($('cI'), t, ST(8), DUR + 9); show($('pI'), t, W(8, 'orçamento'), DUR + 9, -2);
-  $('wa').style.transform = `scale(${t > W(8, 'whatsapp') ? 1 + .05 * Math.sin((t - W(8, 'whatsapp')) * 6) : 1})`;
+  show($('sF'), t, fixT, EN(6), -6);
+  show($('pG'), t, ST(7), EN(7), -2); show($('g1'), t, W(7, '250') - .1, EN(7), -1.5); show($('g2'), t, W(7, '500') - .1, EN(7), 1.5);
+  show($('h1'), t, W(8, 'colombo') - .4, EN(8), -1.5); show($('h2'), t, W(8, 'online') - .2, EN(8), 1.5);
+  show($('cI'), t, ST(9), DUR + 9); show($('pI'), t, W(9, 'orçamento'), DUR + 9, -2);
+  $('wa').style.transform = `scale(${t > W(9, 'whatsapp') ? 1 + .05 * Math.sin((t - W(9, 'whatsapp')) * 6) : 1})`;
   // legenda
   let html = '';
   for (const s of SEG) { if (t < s.t0 - .05 || t > s.t1 + .3) continue; let ch = s.chunks[0]; for (const c of s.chunks) if (t >= c[0].st - .05) ch = c; html = ch.map(o => `<span class="${t >= o.st && t < o.en + (o === ch[ch.length - 1] ? .35 : 0) ? 'on' : ''}">${o.w}</span>`).join(''); }
