@@ -151,7 +151,11 @@ function slugProduto(nome) {
 }
 
 /* Localiza um produto pelo slug do nome (usado em produto.html) */
+/* Links antigos que continuam funcionando depois de renomear um produto */
+const SLUGS_ANTIGOS = { 'camiseta-dtf-uv': 'camiseta-dtf' };
+
 function encontrarProdutoPorSlug(slug) {
+  slug = SLUGS_ANTIGOS[slug] || slug;
   for (const cat of Object.values(CATALOGO)) {
     const p = cat.produtos.find((prod) => slugProduto(prod.nome) === slug);
     if (p) return p;

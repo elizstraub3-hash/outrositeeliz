@@ -112,21 +112,21 @@ const camisetaDtf = {
   bg: 'linear-gradient(135deg,#ddd6fe,#8b5cf6)', badge: 'Promoção',
   imagem: 'img/camiseta-dtf.webp',
   imagens: ['img/camiseta-dtf.webp', 'img/camiseta-dtf-costas.webp'],
-  nome: 'Camiseta DTF UV',
+  nome: 'Camiseta DTF',
   chamada: 'Estampa colorida e durável que veste a sua marca.',
   arteNota: ARTE_VESTUARIO,
-  spec: 'Algodão · estampa DTF UV · feminina ou masculina · tamanhos P ao GG · valor por unidade · a partir de 10 un tem desconto progressivo',
+  spec: 'Algodão · estampa DTF · feminina ou masculina · tamanhos P ao GG · valor por unidade · a partir de 10 un tem desconto progressivo',
   grupoLabel: 'Impressão', opcaoLabel: 'Tamanho',
   extra: { label: 'Modelo', opcoes: ['Feminino', 'Masculino'] },
   coresLabel: 'Cor',
   coresEstampa: ['Preta', 'Branca', 'Vermelha', 'Azul Marinho', 'Amarelo'],
   detalhes: [
-    'Estampa UV (só frente): R$ 49,90 por unidade · de 10 a 29 un: R$ 44,90 cada · a partir de 30 un: R$ 39,90 cada.',
+    'Estampa só frente: R$ 49,90 por unidade · de 10 a 29 un: R$ 44,90 cada · a partir de 30 un: R$ 39,90 cada.',
     'Estampa frente e costas (logo nas costas de até 30 cm): R$ 69,90 por unidade · de 10 a 29 un: R$ 62,90 cada · a partir de 30 un: R$ 56,90 cada.',
     'Desconto por quantidade aplicado no fechamento do pedido pelo WhatsApp.',
   ],
   tamanhos: {
-    'Estampa UV (só frente)': [
+    'Estampa só frente': [
       { label: 'P', preco: 49.90 },
       { label: 'M', preco: 49.90 },
       { label: 'G', preco: 49.90 },
@@ -924,7 +924,7 @@ const jaquetaMisty = {
 /* Cores das sacolas plásticas com alça vazada (mesmas cores para todos os tamanhos) */
 const CORES_SACOLA_PLASTICA = ['Bege', 'Branco', 'Preto', 'Cinza', 'Verde Tiffany', 'Azul', 'Azul Marinho', 'Roxo', 'Rosa Bebê', 'Rosa Pink', 'Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Marrom'];
 
-/* Chinelo personalizado — vai em Brindes (calçado/lembrancinha) */
+/* Chinelo personalizado — vai em Brindes (calçado/brinde) */
 const chineloPersonalizado = {
   bg: 'linear-gradient(135deg,#fbcfe8,#db2777)', badge: 'Novo', destaque: true,
   imagem: 'img/chinelo-personalizado.webp',
@@ -962,7 +962,7 @@ const caixinhaMilk = {
   imagem: 'img/caixinha-milk.webp',
   imagens: ['img/caixinha-milk.webp', 'img/caixinha-milk-casamento.webp', 'img/caixinha-milk-dino.webp', 'img/caixinha-milk-super.webp'],
   nome: 'Caixinha Milk Personalizada',
-  chamada: 'A lembrancinha fofa que combina com qualquer tema.',
+  chamada: 'O brinde fofo que combina com qualquer tema.',
   spec: 'Caixinha Milk personalizada · pedido mínimo 10 unidades · produção: 50 un em 5 dias úteis · 100 un em 8 dias úteis',
   prazoTexto: 'de 5 a 8 dias úteis',
   unidade: 'caixinha', unidadePlural: 'caixinhas',
@@ -1195,7 +1195,7 @@ const CATALOGO = {
     nome: 'Kits',
     emoji: '🎁',
     banner: 'linear-gradient(120deg,#7c3aed,#db2777)',
-    descricao: 'Kits personalizados ideais para formaturas, lembrancinhas, cursos, treinamentos, brindes corporativos, kits de boas-vindas e eventos. Montamos do jeito que você precisa.',
+    descricao: 'Kits personalizados ideais para formaturas, festas, cursos, treinamentos, brindes corporativos, kits de boas-vindas e eventos. Montamos do jeito que você precisa.',
     produtos: [
       { bg: 'linear-gradient(135deg,#ede9fe,#7c3aed)', badge: 'Novo', destaque: true,
         imagem: 'img/kit-basico-3.webp',
@@ -1677,21 +1677,21 @@ const CATALOGO = {
         tamanhos: {
           'Colorido só frente': [
             { label: '500 un', preco: 70.90 },
-            { label: '1.000 un', preco: 125.00 },
+            { label: '1.000 un', preco: 124.90 },
             { label: '3.000 un', preco: 286.90 },
             { label: '5.000 un', preco: 459.90 },
             { label: '10.000 un', preco: 909.90 },
           ],
           'Colorido frente e verso': [
             { label: '500 un', preco: 100.90 },
-            { label: '1.000 un', preco: 130.00 },
+            { label: '1.000 un', preco: 129.90 },
             { label: '3.000 un', preco: 336.90 },
             { label: '5.000 un', preco: 546.90 },
             { label: '10.000 un', preco: 1090.90 },
           ],
           'Frente colorida + verso P&B': [
             { label: '500 un', preco: 75.90 },
-            { label: '1.000 un', preco: 106.90 },
+            { label: '1.000 un', preco: 126.90 },
             { label: '3.000 un', preco: 304.90 },
             { label: '5.000 un', preco: 478.90 },
             { label: '10.000 un', preco: 955.90 },
@@ -1904,15 +1904,15 @@ const CATALOGO = {
           '3×3 cm': [
             { label: '50 un', preco: 40.90 },
             { label: '100 un', preco: 45.90 },
-            { label: '250 un', preco: 120.90 },
-            { label: '500 un', preco: 160.90 },
-            { label: '1.000 un', preco: 166.90 },
+            { label: '250 un', preco: 59.90 },
+            { label: '500 un', preco: 79.90 },
+            { label: '1.000 un', preco: 129.90 },
           ],
           '4×4 cm': [
             { label: '50 un', preco: 40.90 },
-            { label: '100 un', preco: 58.90 },
-            { label: '250 un', preco: 133.90 },
-            { label: '500 un', preco: 150.90 },
+            { label: '100 un', preco: 49.90 },
+            { label: '250 un', preco: 74.90 },
+            { label: '500 un', preco: 119.90 },
             { label: '1.000 un', preco: 180.90 },
           ],
           '5×5 cm': [
@@ -1925,19 +1925,19 @@ const CATALOGO = {
           '6×6 cm': [
             { label: '50 un', preco: 60.90 },
             { label: '100 un', preco: 65.90 },
-            { label: '250 un', preco: 117.90 },
+            { label: '250 un', preco: 139.90 },
             { label: '500 un', preco: 170.90 },
             { label: '1.000 un', preco: 285.90 },
           ],
           '7×7 cm': [
             { label: '50 un', preco: 62.90 },
             { label: '100 un', preco: 68.90 },
-            { label: '250 un', preco: 120.90 },
+            { label: '250 un', preco: 159.90 },
             { label: '500 un', preco: 230.90 },
             { label: '1.000 un', preco: 390.90 },
           ],
           '8×8 cm': [
-            { label: '50 un', preco: 60.90 },
+            { label: '50 un', preco: 64.90 },
             { label: '100 un', preco: 80.90 },
             { label: '250 un', preco: 178.90 },
             { label: '500 un', preco: 280.90 },
@@ -1946,16 +1946,16 @@ const CATALOGO = {
           '9×9 cm': [
             { label: '50 un', preco: 65.90 },
             { label: '100 un', preco: 98.90 },
-            { label: '250 un', preco: 110.90 },
+            { label: '250 un', preco: 199.90 },
             { label: '500 un', preco: 340.90 },
             { label: '1.000 un', preco: 620.90 },
           ],
           '10×10 cm': [
-            { label: '50 un', preco: 60.90 },
+            { label: '50 un', preco: 69.90 },
             { label: '100 un', preco: 115.90 },
             { label: '250 un', preco: 220.90 },
             { label: '500 un', preco: 365.90 },
-            { label: '1.000 un', preco: 910.90 },
+            { label: '1.000 un', preco: 699.90 },
           ],
           'Medida personalizada': [
             { label: 'A combinar', preco: null },
@@ -1989,7 +1989,7 @@ const CATALOGO = {
         spec: 'Vinil impermeável · para garrafinha de refrigerante 200 ml · impressão alta resolução · todos os temas',
         prazoTexto: 'de 2 a 3 dias úteis',
         unidade: 'adesivo', unidadePlural: 'adesivos',
-        descricao: 'Adesivos personalizados em vinil à prova d\'água, ideais para as garrafinhas de refrigerante de 200 ml — o toque especial para festas e lembrancinhas. Impressão em alta resolução, disponível em todos os temas. A arte é criada pela nossa equipe.',
+        descricao: 'Adesivos personalizados em vinil à prova d\'água, ideais para as garrafinhas de refrigerante de 200 ml — o toque especial para festas e brindes. Impressão em alta resolução, disponível em todos os temas. A arte é criada pela nossa equipe.',
         detalhes: [
           'Material: vinil impermeável (à prova d\'água).',
           'Compatível com garrafinhas de refrigerante de 200 ml.',
